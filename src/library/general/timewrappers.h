@@ -17,6 +17,10 @@
     along with libTAS.  If not, see <http://www.gnu.org/licenses/>.
  */
 
+#ifndef __GLIBC__
+#define __THROW
+#endif
+
 #ifndef LIBTAS_TIME_H_INCL
 #define LIBTAS_TIME_H_INCL
 

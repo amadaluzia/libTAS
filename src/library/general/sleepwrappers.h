@@ -20,6 +20,10 @@
 #ifndef LIBTAS_SLEEP_H_INCL
 #define LIBTAS_SLEEP_H_INCL
 
+#ifndef __THROW
+#define __THROW
+#endif
+
 #include "hook.h"
 
 #include <time.h>

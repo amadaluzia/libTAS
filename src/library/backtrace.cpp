@@ -19,13 +19,16 @@
 
 #include "backtrace.h"
 
+#ifdef __GLIBC__
 #include <execinfo.h>
+#endif
 #include <unistd.h>
 
 namespace libtas {
 
 void printBacktrace(void)
 {
+#ifdef __GLIBC__
     thread_local static int recurs = 0;
     if (recurs)
         return;
@@ -38,6 +41,7 @@ void printBacktrace(void)
      * functions calling this */
     backtrace_symbols_fd(addresses+3, n-3, STDERR_FILENO);
     recurs = 0;
+#endif
 }
 
 }

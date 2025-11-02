@@ -29,6 +29,10 @@
 #include <mach-o/dyld.h>
 #endif
 
+#ifndef __THROW
+#define __THROW
+#endif
+
 namespace libtas {
 
 /* There are two ways a program can link to a shared library:

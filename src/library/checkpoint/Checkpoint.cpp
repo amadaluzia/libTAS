@@ -105,7 +105,7 @@ static int base_ss_index = -1;
 
 /* Savestate ucontext (must be stored outside the alt stack) */
 static ucontext_t ss_ucontext;
-#if defined(__linux__) && (defined(__x86_64__) || defined(__i386__))
+#if defined(__linux__) && defined(__GLIBC__) && (defined(__x86_64__) || defined(__i386__))
 /* x86 ucontext keeps fp state outside of the actual ucontext, with it accessed by a pointer */
 static _xstate ss_fpregset;
 #ifndef UC_FP_XSTATE
@@ -307,7 +307,7 @@ void Checkpoint::handler(int signum, siginfo_t *info, void *ucontext)
 #endif
 
         /* We must restore the ucontext from the savestate */
-#if defined(__linux__) && (defined(__x86_64__) || defined(__i386__))
+#if defined(__linux__) && defined(__GLIBC__) && (defined(__x86_64__) || defined(__i386__))
         /* Make sure we properly restore the fp state */
         ss_ucontext.uc_mcontext.fpregs = static_cast<ucontext_t*>(ucontext)->uc_mcontext.fpregs;
         if (ss_ucontext.uc_flags & UC_FP_XSTATE) {
@@ -331,7 +331,7 @@ void Checkpoint::handler(int signum, siginfo_t *info, void *ucontext)
             }
         }
         /* We must store the passed ucontext in the savestate */
-#if defined(__linux__) && (defined(__x86_64__) || defined(__i386__))
+#if defined(__linux__) && defined(__GLIBC__) && (defined(__x86_64__) || defined(__i386__))
         memcpy(&ss_ucontext, ucontext, offsetof(ucontext_t, __fpregs_mem));
         /* Make sure we properly save the fp state */
         if (ss_ucontext.uc_flags & UC_FP_XSTATE) {

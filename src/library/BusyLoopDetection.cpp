@@ -41,7 +41,9 @@
 #include <sstream>
 #include <string.h>
 #include <stdint.h>
+#ifdef __GLIBC__
 #include <execinfo.h>
+#endif
 #include <map>
 
 extern char**environ;
@@ -83,6 +85,7 @@ void BusyLoopDetection::toHash(intptr_t addr)
 
 void BusyLoopDetection::increment(int type)
 {
+#ifdef __GLIBC__
     if (!Global::shared_config.busyloop_detection && !Global::shared_config.time_trace)
         return;
     if (!ThreadManager::isMainThread())
@@ -227,6 +230,9 @@ void BusyLoopDetection::increment(int type)
             frameBoundary(dummy_draw, dummy);
         }
     }
+#else
+    (void)type;
+#endif
 }
 
 }
